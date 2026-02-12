@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Digital Consent Management Platform</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <h1 class="login-title">Digital Consent Management Platform</h1>
+      <p class="login-subtitle">Sign in to continue</p>
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+        <p id="loginError" class="error-msg" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+        <div class="login-shortcuts">
+          <button type="button" class="btn btn-outline" id="btnAdmin">Login as Admin</button>
+          <button type="button" class="btn btn-outline" id="btnUser">Login as User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="script.js"></script>
+  <script>
+    (function() {
+      const form = document.getElementById('loginForm');
+      const email = document.getElementById('email');
+      const password = document.getElementById('password');
+      const errorEl = document.getElementById('loginError');
+      const btnAdmin = document.getElementById('btnAdmin');
+      const btnUser = document.getElementById('btnUser');
+
+      function getBase() {
+        return window.location.origin;
+      }
+
+      btnAdmin.addEventListener('click', function() {
+        email.value = 'admin@example.com';
+        password.value = 'admin123';
+        errorEl.textContent = '';
+      });
+
+      btnUser.addEventListener('click', function() {
+        email.value = 'user@example.com';
+        password.value = 'user123';
+        errorEl.textContent = '';
+      });
+
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        errorEl.textContent = '';
+        const res = await fetch(getBase() + '/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email.value.trim(), password: password.value })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) {
+          errorEl.textContent = data.message || 'Login failed. Try again.';
+          return;
+        }
+        sessionStorage.setItem('user', JSON.stringify(data.user));
+        if (data.user.role === 'admin') {
+          window.location.href = 'admin-dashboard.html';
+        } else {
+          window.location.href = 'user-dashboard.html';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

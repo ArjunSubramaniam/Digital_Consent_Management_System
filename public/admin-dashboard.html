@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Digital Consent Management Platform</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">Consent Platform</div>
+      <nav class="sidebar-nav">
+        <a href="admin-dashboard.html" class="nav-item active">Dashboard</a>
+        <a href="index.html" class="nav-item">Logout</a>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <h1 class="topbar-title">Admin Dashboard</h1>
+        <div class="topbar-user" id="adminUserInfo">Admin</div>
+      </header>
+      <div class="content-area">
+        <div class="kpi-row">
+          <div class="card kpi-card">
+            <h3 class="card-label">Total Users</h3>
+            <p class="card-value kpi-value" id="kpiTotal">0</p>
+          </div>
+          <div class="card kpi-card">
+            <h3 class="card-label">Active Consents</h3>
+            <p class="card-value kpi-value" id="kpiActive">0</p>
+          </div>
+          <div class="card kpi-card">
+            <h3 class="card-label">Revoked</h3>
+            <p class="card-value kpi-value" id="kpiRevoked">0</p>
+          </div>
+        </div>
+        <div class="charts-row">
+          <div class="panel chart-panel">
+            <h2 class="panel-title">Consents by User</h2>
+            <div class="chart-container">
+              <canvas id="barChart" width="400" height="250"></canvas>
+            </div>
+          </div>
+          <div class="panel chart-panel">
+            <h2 class="panel-title">Status Overview</h2>
+            <div class="chart-container chart-pie">
+              <canvas id="pieChart" width="300" height="250"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2 class="panel-title">All Consents</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>User Email</th>
+                  <th>Status</th>
+                  <th>Given At</th>
+                  <th>Revoked At</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody">
+                <tr><td colspan="4">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="script.js"></script>
+  <script src="admin-dashboard.js"></script>
+</body>
+</html>
