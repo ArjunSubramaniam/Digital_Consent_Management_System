@@ -1,0 +1,41 @@
+{
+  "name": "dcm-server",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js",
+    "build": "echo \"No build step for server\"",
+    "test": "node src/test-runner.js",
+    "prisma:generate": "prisma generate --schema ../prisma/schema.prisma",
+    "prisma:push": "prisma db push --schema ../prisma/schema.prisma",
+    "seed": "node ../prisma/seed.js",
+    "db:setup": "npm run prisma:push && npm run prisma:generate && npm run seed"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.21.1",
+    "bcrypt": "^5.1.1",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "lodash": "^4.17.21",
+    "pdfkit": "^0.15.0",
+    "prisma": "^5.21.1",
+    "zod": "^3.23.8",
+    "winston": "^3.14.2",
+    "swagger-ui-express": "^5.0.0",
+    "swagger-jsdoc": "^6.2.8",
+    "dotenv": "^16.6.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0",
+    "nodemon": "^3.1.10"
+  }
+}
+

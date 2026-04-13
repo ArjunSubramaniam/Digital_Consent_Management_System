@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum ConsentPurpose {
+  MARKETING
+  ANALYTICS
+  RESEARCH
+  MEDICAL
+  EDUCATIONAL
+}
+
+enum ConsentStatus {
+  ACTIVE
+  REVOKED
+  EXPIRED
+}
+
+enum DataType {
+  EMAIL
+  PHONE
+  LOCATION
+  HEALTH
+  FINANCIAL
+}
+
+model User {
+  id        String        @id @default(uuid()) @db.Uuid
+  email     String        @unique
+  password  String
+  role      Role          @default(USER)
+  createdAt DateTime      @default(now())
+
+  consents  Consent[]
+  refreshTokens RefreshToken[]
+  auditLogs AuditLog[]
+}
+
+model Consent {
+  id          String        @id @default(uuid()) @db.Uuid
+  userId      String        @db.Uuid
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  purpose     ConsentPurpose
+  dataTypes   DataType[]
+
+  status      ConsentStatus @default(ACTIVE)
+  expiryDate  DateTime
+  signature   String
+
+  givenAt     DateTime      @default(now())
+  revokedAt   DateTime?
+
+  // Keeps the “full structured consent form” without changing the required columns.
+  details     Json
+
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([purpose])
+  @@index([expiryDate])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  action    String
+  userId    String?  @db.Uuid
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  timestamp DateTime @default(now())
+}
+
+model RefreshToken {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @db.Uuid
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  tokenHash   String
+  createdAt   DateTime @default(now())
+  expiresAt   DateTime
+  revokedAt   DateTime?
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
